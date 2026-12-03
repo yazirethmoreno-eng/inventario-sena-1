@@ -1,0 +1,6 @@
+Evidencias: GA7-220501096-AA3-EV01 y GA7-220501096-AA3-EV02
+Proyecto: Sistema de Gestión de Inventario - Módulo de productos (stand-alone, web y móvil)
+Aprendiz: YAZIRETH LLERENA
+
+Enlace del repositorio en GitHub:
+https://github.com/yazirethmoreno-eng/inventario-sena

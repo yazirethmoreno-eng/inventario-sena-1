@@ -1,0 +1,14 @@
+# Archivos generados por Maven
+target/
+# Base de datos local H2 (se crea al ejecutar)
+datos/
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+# Sistema operativo
+.DS_Store
+Thumbs.db
