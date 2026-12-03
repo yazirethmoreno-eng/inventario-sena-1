@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabecera(titulo)">
+    <meta charset="UTF-8">
+    <!-- viewport: adapta la página al ancho de pantallas de celulares (versión móvil) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' | Inventario'">Inventario</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header th:fragment="menu" class="barra">
+    <a th:href="@{/productos}" class="marca">📦 Inventario</a>
+    <nav>
+        <a th:href="@{/productos}">Productos</a>
+        <a th:href="@{/productos/nuevo}">Nuevo</a>
+        <a th:href="@{/api/productos}" target="_blank">API</a>
+    </nav>
+</header>
+<footer th:fragment="pie" class="pie">
+    Sistema de Gestión de Inventario · SENA ADSO · GA7-220501096-AA3 · Yazireth Llerena
+</footer>
+</body>
+</html>

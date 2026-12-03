@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/plantilla :: cabecera('Eliminar producto')}"></head>
+<body>
+<header th:replace="~{fragmentos/plantilla :: menu}"></header>
+
+<!-- Confirmación de eliminación (HU-04): evita borrar productos por error -->
+<main class="contenedor estrecho">
+    <h1>Eliminar producto</h1>
+    <div class="alerta advertencia">¿Está seguro de que desea eliminar este producto? Esta acción no se puede deshacer.</div>
+    <dl class="detalle" th:object="${producto}">
+        <dt>Código</dt><dd th:text="*{codigo}"></dd>
+        <dt>Nombre</dt><dd th:text="*{nombre}"></dd>
+        <dt>Categoría</dt><dd th:text="*{categoria.nombreVisible}"></dd>
+        <dt>Cantidad</dt><dd th:text="*{cantidad}"></dd>
+    </dl>
+    <form th:action="@{/productos/{id}/eliminar(id=${producto.id})}" method="post" class="botones">
+        <button type="submit" class="boton peligro" id="boton-confirmar-eliminar">Sí, eliminar</button>
+        <a th:href="@{/productos}" class="boton secundario">Cancelar</a>
+    </form>
+</main>
+
+<footer th:replace="~{fragmentos/plantilla :: pie}"></footer>
+</body>
+</html>

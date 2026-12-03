@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/plantilla :: cabecera('Producto no encontrado')}"></head>
+<body>
+<header th:replace="~{fragmentos/plantilla :: menu}"></header>
+<main class="contenedor estrecho">
+    <h1>Producto no encontrado</h1>
+    <div class="alerta error" th:text="${mensaje}"></div>
+    <a th:href="@{/productos}" class="boton">Volver al listado</a>
+</main>
+<footer th:replace="~{fragmentos/plantilla :: pie}"></footer>
+</body>
+</html>

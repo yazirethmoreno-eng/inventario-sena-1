@@ -1,0 +1,139 @@
+/* =============================================================
+   Estilos del Sistema de Gestión de Inventario
+   Diseño adaptable (responsive): escritorio, tableta y celular.
+   Autor: YAZIRETH LLERENA
+   ============================================================= */
+:root {
+    --verde: #39a900;          /* verde institucional SENA */
+    --verde-oscuro: #2b7d00;
+    --azul: #00324d;
+    --rojo: #c62828;
+    --amarillo: #fff4d6;
+    --gris: #f4f6f8;
+    --borde: #d7dde3;
+    --texto: #1f2933;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--texto);
+    background: var(--gris);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.barra {
+    background: var(--azul);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.barra a { color: #fff; text-decoration: none; }
+.barra .marca { font-weight: 700; font-size: 1.2rem; }
+.barra nav a { margin-left: 1.2rem; opacity: 0.9; }
+.barra nav a:hover { opacity: 1; text-decoration: underline; }
+
+.contenedor { width: 100%; max-width: 1150px; margin: 1.5rem auto; padding: 0 1rem; flex: 1; }
+.contenedor.estrecho { max-width: 700px; }
+
+h1 { color: var(--azul); margin: 0 0 1rem; }
+
+.encabezado { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+/* ---------- Botones ---------- */
+.boton {
+    display: inline-block;
+    border: 1px solid var(--azul);
+    background: #fff;
+    color: var(--azul);
+    padding: 0.55rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+.boton:hover { filter: brightness(0.95); }
+.boton.primario { background: var(--verde); border-color: var(--verde); color: #fff; font-weight: 600; }
+.boton.primario:hover { background: var(--verde-oscuro); }
+.boton.secundario { border-color: var(--borde); color: #52606d; }
+.boton.peligro { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.boton.pequeno { padding: 0.3rem 0.65rem; font-size: 0.85rem; }
+
+/* ---------- Alertas ---------- */
+.alerta { padding: 0.8rem 1rem; border-radius: 6px; margin-bottom: 1rem; border-left: 5px solid; }
+.alerta.exito { background: #e8f5e1; border-color: var(--verde); }
+.alerta.advertencia { background: var(--amarillo); border-color: #e0a100; }
+.alerta.error { background: #fdecea; border-color: var(--rojo); }
+
+/* ---------- Tarjetas de indicadores ---------- */
+.tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0; }
+.tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 8px; padding: 1rem; }
+.tarjeta .etiqueta { display: block; color: #52606d; font-size: 0.85rem; }
+.tarjeta strong { font-size: 1.6rem; color: var(--azul); }
+.tarjeta.aviso { border-color: #e0a100; background: var(--amarillo); }
+
+/* ---------- Filtros ---------- */
+.filtros { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.filtros input, .filtros select { padding: 0.55rem; border: 1px solid var(--borde); border-radius: 6px; font-size: 0.95rem; }
+.filtros input { flex: 1; min-width: 200px; }
+
+/* ---------- Tabla ---------- */
+.tabla { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+.tabla th { background: var(--azul); color: #fff; text-align: left; padding: 0.65rem; font-weight: 600; font-size: 0.9rem; }
+.tabla td { padding: 0.6rem 0.65rem; border-bottom: 1px solid var(--borde); font-size: 0.93rem; }
+.tabla .num { text-align: right; }
+.tabla .fila-baja { background: #fffaf0; }
+.acciones { white-space: nowrap; }
+.insignia { background: #e0a100; color: #fff; border-radius: 10px; padding: 0 0.45rem; font-size: 0.75rem; margin-left: 0.3rem; }
+.vacio { background: #fff; padding: 1.5rem; text-align: center; border-radius: 8px; color: #52606d; }
+
+/* ---------- Formulario ---------- */
+.formulario { background: #fff; border: 1px solid var(--borde); border-radius: 8px; padding: 1.5rem; }
+.campo { display: flex; flex-direction: column; margin-bottom: 1rem; flex: 1; }
+.campo label { font-weight: 600; margin-bottom: 0.3rem; }
+.campo input, .campo select, .campo textarea {
+    padding: 0.6rem; border: 1px solid var(--borde); border-radius: 6px; font-size: 1rem; font-family: inherit;
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: 2px solid var(--verde); border-color: var(--verde); }
+.campo .invalido { border-color: var(--rojo); background: #fffafa; }
+.ayuda { color: #7b8794; font-size: 0.8rem; margin-top: 0.2rem; }
+.mensaje-error { color: var(--rojo); font-size: 0.85rem; margin-top: 0.25rem; }
+.fila-campos { display: flex; gap: 1rem; }
+.botones { display: flex; gap: 0.6rem; margin-top: 0.5rem; }
+
+.detalle { display: grid; grid-template-columns: 140px 1fr; background: #fff; padding: 1rem; border-radius: 8px; border: 1px solid var(--borde); }
+.detalle dt { font-weight: 600; padding: 0.3rem 0; }
+.detalle dd { margin: 0; padding: 0.3rem 0; }
+
+.pie { text-align: center; padding: 1rem; color: #7b8794; font-size: 0.8rem; }
+
+/* =============================================================
+   Versión móvil: pantallas de 700 px o menos
+   ============================================================= */
+@media (max-width: 700px) {
+    .barra { padding: 0.7rem 1rem; }
+    .barra nav a { margin-left: 0.8rem; }
+    .tarjetas { grid-template-columns: 1fr 1fr; }
+    .tarjetas .tarjeta:first-child { grid-column: span 2; }
+    .fila-campos { flex-direction: column; gap: 0; }
+    .filtros input, .filtros select, .filtros .boton { width: 100%; text-align: center; }
+    .botones .boton { flex: 1; text-align: center; }
+
+    /* La tabla se convierte en tarjetas apiladas */
+    .tabla thead { display: none; }
+    .tabla, .tabla tbody, .tabla tr, .tabla td { display: block; width: 100%; }
+    .tabla tr { margin-bottom: 0.8rem; border: 1px solid var(--borde); border-radius: 8px; background: #fff; }
+    .tabla td { display: flex; justify-content: space-between; text-align: right; border-bottom: 1px solid #eef1f4; }
+    .tabla td::before { content: attr(data-titulo); font-weight: 600; text-align: left; color: #52606d; }
+    .tabla .num { text-align: right; }
+    .acciones { justify-content: flex-end !important; gap: 0.4rem; }
+    .acciones::before { content: "" !important; }
+}

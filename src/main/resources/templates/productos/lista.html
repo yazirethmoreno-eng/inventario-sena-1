@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/plantilla :: cabecera('Productos')}"></head>
+<body>
+<header th:replace="~{fragmentos/plantilla :: menu}"></header>
+
+<main class="contenedor">
+    <!-- Mensaje de confirmación después de registrar, editar o eliminar -->
+    <div th:if="${mensajeExito}" class="alerta exito" th:text="${mensajeExito}" id="mensaje-exito"></div>
+
+    <div class="encabezado">
+        <h1>Productos</h1>
+        <a th:href="@{/productos/nuevo}" class="boton primario" id="boton-nuevo">+ Nuevo producto</a>
+    </div>
+
+    <!-- Indicadores generales (HU-05) -->
+    <section class="tarjetas">
+        <div class="tarjeta">
+            <span class="etiqueta">Productos</span>
+            <strong th:text="${#lists.size(productos)}">0</strong>
+        </div>
+        <div class="tarjeta">
+            <span class="etiqueta">Valor del inventario</span>
+            <strong th:text="'$ ' + ${#numbers.formatDecimal(valorInventario, 1, 'POINT', 0, 'COMMA')}">$ 0</strong>
+        </div>
+        <div class="tarjeta" th:classappend="${!#lists.isEmpty(stockBajo)} ? 'aviso'">
+            <span class="etiqueta">Con stock bajo</span>
+            <strong th:text="${#lists.size(stockBajo)}">0</strong>
+        </div>
+    </section>
+
+    <div th:if="${!#lists.isEmpty(stockBajo)}" class="alerta advertencia" id="alerta-stock">
+        ⚠ Stock bajo:
+        <span th:each="p, estado : ${stockBajo}"
+              th:text="${p.nombre} + ' (' + ${p.cantidad} + ')' + (${estado.last} ? '' : ', ')"></span>
+    </div>
+
+    <!-- Búsqueda y filtro (HU-02) -->
+    <form th:action="@{/productos}" method="get" class="filtros">
+        <input type="search" name="texto" th:value="${texto}" placeholder="Buscar por nombre o código"
+               maxlength="60" aria-label="Buscar">
+        <select name="categoria" aria-label="Categoría">
+            <option value="">Todas las categorías</option>
+            <option th:each="c : ${categorias}" th:value="${c}" th:text="${c.nombreVisible}"
+                    th:selected="${c == categoriaSeleccionada}"></option>
+        </select>
+        <button type="submit" class="boton">Buscar</button>
+        <a th:href="@{/productos}" class="boton secundario">Limpiar</a>
+    </form>
+
+    <p th:if="${#lists.isEmpty(productos)}" class="vacio">No se encontraron productos.</p>
+
+    <!-- En pantallas grandes se ve como tabla; en el celular cada fila se ve como tarjeta -->
+    <table th:unless="${#lists.isEmpty(productos)}" class="tabla" id="tabla-productos">
+        <thead>
+        <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th class="num">Precio</th>
+            <th class="num">Cantidad</th>
+            <th>Ingreso</th>
+            <th>Vence</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${productos}" th:classappend="${p.stockBajo} ? 'fila-baja'">
+            <td data-titulo="Código" th:text="${p.codigo}"></td>
+            <td data-titulo="Nombre" th:text="${p.nombre}"></td>
+            <td data-titulo="Categoría" th:text="${p.categoria.nombreVisible}"></td>
+            <td data-titulo="Precio" class="num"
+                th:text="'$ ' + ${#numbers.formatDecimal(p.precio, 1, 'POINT', 0, 'COMMA')}"></td>
+            <td data-titulo="Cantidad" class="num">
+                <span th:text="${p.cantidad}"></span>
+                <span th:if="${p.stockBajo}" class="insignia">Bajo</span>
+            </td>
+            <td data-titulo="Ingreso" th:text="${#temporals.format(p.fechaIngreso, 'dd/MM/yyyy')}"></td>
+            <td data-titulo="Vence"
+                th:text="${p.fechaVencimiento != null} ? ${#temporals.format(p.fechaVencimiento, 'dd/MM/yyyy')} : '—'"></td>
+            <td data-titulo="Acciones" class="acciones">
+                <a th:href="@{/productos/{id}/editar(id=${p.id})}" class="boton pequeno">Editar</a>
+                <a th:href="@{/productos/{id}/eliminar(id=${p.id})}" class="boton pequeno peligro">Eliminar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<footer th:replace="~{fragmentos/plantilla :: pie}"></footer>
+</body>
+</html>

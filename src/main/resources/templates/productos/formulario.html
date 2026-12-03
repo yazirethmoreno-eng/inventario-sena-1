@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/plantilla :: cabecera(${titulo})}"></head>
+<body>
+<header th:replace="~{fragmentos/plantilla :: menu}"></header>
+
+<main class="contenedor estrecho">
+    <h1 th:text="${titulo}">Producto</h1>
+
+
+    <!--
+        Formulario de registro / edición (HU-01 y HU-03).
+        novalidate: se desactiva la validación del navegador para que se apliquen
+        las validaciones propias (JavaScript en el cliente y Bean Validation en el servidor).
+    -->
+    <form th:action="${producto.id == null} ? @{/productos/nuevo} : @{/productos/{id}/editar(id=${producto.id})}"
+          th:object="${producto}" method="post" novalidate id="formulario-producto" class="formulario">
+
+        <div th:if="${#fields.hasAnyErrors()}" class="alerta error" id="resumen-errores">
+            Revise los campos marcados en rojo.
+        </div>
+
+        <div class="campo">
+            <label for="codigo">Código *</label>
+            <input type="text" th:field="*{codigo}" maxlength="8" placeholder="PRD-0001"
+                   th:classappend="${#fields.hasErrors('codigo')} ? 'invalido'" data-validar="codigo">
+            <small class="ayuda">3 letras mayúsculas, guion y 4 números.</small>
+            <span class="mensaje-error" th:if="${#fields.hasErrors('codigo')}" th:errors="*{codigo}"></span>
+        </div>
+
+        <div class="campo">
+            <label for="nombre">Nombre *</label>
+            <input type="text" th:field="*{nombre}" maxlength="60" placeholder="Nombre del producto"
+                   th:classappend="${#fields.hasErrors('nombre')} ? 'invalido'" data-validar="nombre">
+            <small class="ayuda">Entre 3 y 60 caracteres. Sin caracteres especiales (# $ % &amp; @ &lt; &gt;...).</small>
+            <span class="mensaje-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+        </div>
+
+        <div class="campo">
+            <label for="categoria">Categoría *</label>
+            <select th:field="*{categoria}" th:classappend="${#fields.hasErrors('categoria')} ? 'invalido'"
+                    data-validar="categoria">
+                <option value="">Seleccione...</option>
+                <option th:each="c : ${categorias}" th:value="${c}" th:text="${c.nombreVisible}"></option>
+            </select>
+            <span class="mensaje-error" th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}"></span>
+        </div>
+
+        <div class="fila-campos">
+            <div class="campo">
+                <label for="precio">Precio (COP) *</label>
+                <input type="text" inputmode="decimal" th:field="*{precio}" placeholder="0.00"
+                       th:classappend="${#fields.hasErrors('precio')} ? 'invalido'" data-validar="precio">
+                <span class="mensaje-error" th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}"></span>
+            </div>
+            <div class="campo">
+                <label for="cantidad">Cantidad *</label>
+                <input type="text" inputmode="numeric" th:field="*{cantidad}" placeholder="0"
+                       th:classappend="${#fields.hasErrors('cantidad')} ? 'invalido'" data-validar="cantidad">
+                <span class="mensaje-error" th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}"></span>
+            </div>
+        </div>
+
+        <div class="fila-campos">
+            <div class="campo">
+                <label for="fechaIngreso">Fecha de ingreso *</label>
+                <input type="date" th:field="*{fechaIngreso}"
+                       th:classappend="${#fields.hasErrors('fechaIngreso')} ? 'invalido'" data-validar="fechaIngreso">
+                <span class="mensaje-error" th:if="${#fields.hasErrors('fechaIngreso')}" th:errors="*{fechaIngreso}"></span>
+            </div>
+            <div class="campo">
+                <label for="fechaVencimiento">Fecha de vencimiento</label>
+                <input type="date" th:field="*{fechaVencimiento}"
+                       th:classappend="${#fields.hasErrors('fechaVencimiento')} ? 'invalido'"
+                       data-validar="fechaVencimiento">
+                <small class="ayuda">Opcional. Debe ser posterior a la fecha de ingreso.</small>
+                <span class="mensaje-error" th:if="${#fields.hasErrors('fechaVencimiento')}"
+                      th:errors="*{fechaVencimiento}"></span>
+            </div>
+        </div>
+
+        <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <textarea th:field="*{descripcion}" rows="3" maxlength="255"
+                      th:classappend="${#fields.hasErrors('descripcion')} ? 'invalido'"
+                      data-validar="descripcion"></textarea>
+            <small class="ayuda"><span id="contador-descripcion">0</span>/255 caracteres</small>
+            <span class="mensaje-error" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></span>
+        </div>
+
+        <div class="botones">
+            <button type="submit" class="boton primario" id="boton-guardar">Guardar</button>
+            <a th:href="@{/productos}" class="boton secundario">Cancelar</a>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragmentos/plantilla :: pie}"></footer>
+<script th:src="@{/js/validaciones.js}"></script>
+</body>
+</html>
